@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Code War: Python vs Java</title>
+    <style>
+        body { background: #1e1e1e; color: #d4d4d4; font-family: 'Courier New', monospace; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+        #game-screen { width: 80%; height: 300px; border: 2px solid #333; margin-bottom: 20px; display: flex; flex-direction: column; justify-content: center; align-items: center; background: #252526; position: relative; }
+        #status { font-size: 24px; color: #ff5555; }
+        .console { width: 80%; background: #000; padding: 20px; border-radius: 5px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        select, input, button { background: #333; color: #fff; border: 1px solid #555; padding: 10px; font-size: 16px; }
+        input { width: 60%; }
+        button { cursor: pointer; background: #007acc; border: none; }
+        button:hover { background: #005a9e; }
+        .log { margin-top: 10px; font-size: 14px; color: #888; }
+    </style>
+</head>
+<body>
+
+    <div id="game-screen">
+        <div id="status">🔒 ГЛАВНЫЕ ВОРОТА ЗАПЕРТЫ</div>
+        <div id="hint" style="margin-top: 10px; color: #aaa;">Используй Python или Java, чтобы открыть их</div>
+    </div>
+
+    <div class="console">
+        <select id="lang">
+            <option value="py">Python</option>
+            <option value="java">Java</option>
+        </select>
+        <input type="text" id="code-input" placeholder="Введите код здесь...">
+        <button onclick="runCode()">RUN</button>
+        <div class="log" id="log">> Жду ввода данных...</div>
+    </div>
+
+    <script>
+        function runCode() {
+            const lang = document.getElementById('lang').value;
+            const code = document.getElementById('code-input').value.trim();
+            const log = document.getElementById('log');
+            const status = document.getElementById('status');
+
+            if (lang === 'py') {
+                if (code === 'door.unlock()') {
+                    success(status, log, "Python: Скрипт выполнен! Доступ разрешен.");
+                } else {
+                    error(log, "Python Error: Неверная команда. Попробуй door.unlock()");
+                }
+            } else if (lang === 'java') {
+                if (code.includes('public class') && code.includes('door.open()')) {
+                    success(status, log, "Java: Объект скомпилирован! Ворота открыты.");
+                } else {
+                    error(log, "Java Error: Ожидалась структура public class с door.open()");
+                }
+            }
+        }
+
+        function success(status, log, msg) {
+            status.innerText = "🔓 ВОРОТА ОТКРЫТЫ!";
+            status.style.color = "#4ec9b0";
+            log.innerText = "> " + msg;
+            log.style.color = "#4ec9b0";
+        }
+
+        function error(log, msg) {
+            log.innerText = "> " + msg;
+            log.style.color = "#f44747";
+        }
+    </script>
+</body>
+</html>
